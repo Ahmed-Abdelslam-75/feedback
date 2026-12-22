@@ -51,9 +51,9 @@ h2{margin:4px 0 18px;font-size:26px;line-height:1.35;font-weight:800}
 .opts{display:grid;gap:12px}
 .opt{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-radius:16px;border:2px solid var(--line-2);
   background:var(--panel);text-align:right;font-size:19px;font-weight:500;transition:.15s}
-.opt .em{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:25px;background:var(--panel-2)}
+.opt .dot{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line-2);transition:.15s}
 .opt[aria-pressed="true"]{border-color:var(--cyan);background:var(--cyan-t)}
-.opt[aria-pressed="true"] .em{background:rgba(39,225,193,.22)}
+.opt[aria-pressed="true"] .dot{border-color:var(--cyan);box-shadow:inset 0 0 0 5px var(--night),inset 0 0 0 12px var(--cyan)}
 .stars{display:flex;justify-content:center;gap:8px;margin:10px 0 8px}
 .star{width:58px;height:58px;border:0;background:none;padding:0;color:var(--panel-2);transition:transform .12s}
 .star svg{width:100%;height:100%}
@@ -76,7 +76,7 @@ input[type=text]{width:100%;border-radius:12px;border:1px solid var(--line-2);ba
 .status{margin-top:14px;font-weight:700;min-height:28px}
 .status.bad{color:var(--coral)}
 .done{text-align:center;padding-top:70px}
-.done .big{font-size:76px;line-height:1}
+.done .big{width:96px;height:96px;margin:0 auto;color:var(--cyan)}
 .done h1{margin-top:16px}
 .foot{margin-top:40px;text-align:center;font-size:14px;color:var(--muted)}
 </style>
@@ -86,7 +86,7 @@ input[type=text]{width:100%;border-radius:12px;border:1px solid var(--line-2);ba
 <main class="app" id="app"></main>
 <noscript><p>الصفحة دي محتاجة JavaScript.</p></noscript>
 <script>
-const FB = {"endpoint": "https://script.google.com/macros/s/AKfycbwlkc3-gi4B4E7s3xEKEeDWZsyU8OstLs-Rr2UFe1bbHEDYSTV_1KKZ4ljDQ6nc1MUt/exec", "sheet": "Student Feedback", "storeKey": "fb-2026-12", "groups": ["السبت", "الحد", "الاتنين", "التلات", "الأربع", "الجمعة"], "questions": [{"key": "explain", "en": "Explanation", "q": "الشرح في الحصة بيبقى واضح؟", "choices": [["😍", "واضح جدًا", 4], ["🙂", "واضح أغلب الوقت", 3], ["😐", "ساعات بتوه", 2], ["😕", "مش واضح", 1]]}, {"key": "pace", "en": "Pace", "q": "سرعة الشرح عاملة إزاي؟", "choices": [["🐢", "بطيئة", null], ["👌", "مناسبة", null], ["🏃", "سريعة شوية", null], ["🚀", "سريعة جدًا", null]]}, {"key": "terms", "en": "English terms", "q": "الكلمات الإنجليزي في المنهج (المصطلحات)؟", "choices": [["💪", "بفهمها كويس", 4], ["🙂", "بفهم أغلبها", 3], ["📖", "بحفظها من غير ما أفهمها", 2], ["😓", "صعبة عليا", 1]]}, {"key": "hw", "en": "Homework", "q": "الـ Homework اللي على الموقع؟", "choices": [["🎯", "مفيد وبحب أحله", 4], ["🙂", "مفيد بس طويل", 3], ["😓", "صعب عليا", 2], ["🙈", "مش بحله", 1]]}, {"key": "pdf", "en": "PDFs", "q": "الملخصات والـ PDFs اللي بتتبعت على الجروب؟", "choices": [["📚", "بذاكر منها على طول", 4], ["🙂", "بفتحها ساعات", 3], ["🤏", "نادرًا", 2], ["🙈", "مش بفتحها", 1]]}, {"key": "ask", "en": "Asking in class", "q": "لما حاجة مش واضحة، بتقدر تسأل في الحصة؟", "choices": [["🙋", "آه، على طول", 4], ["🙂", "ساعات", 3], ["😳", "بتكسف أسأل", 2], ["🤐", "لأ، مش بسأل", 1]]}, {"key": "ready", "en": "Exam ready", "q": "لو الامتحان بكرة، هتعمل إيه؟", "choices": [["🔥", "هحل كويس جدًا", 4], ["🙂", "هحل كويس", 3], ["😬", "هتلخبط في حاجات", 2], ["😰", "لازم أذاكر من الأول", 1]]}], "overall": {"key": "overall", "en": "Overall", "q": "تقييمك للحصص بشكل عام؟", "labels": ["وحشة", "مش أوي", "كويسة", "حلوة", "ممتازة"]}, "open": [{"key": "liked", "en": "E1 What they like", "tone": "good", "icon": "👍", "q": "إيه أكتر حاجة عاجباك في الحصص؟", "ph": "مثلًا: طريقة الشرح، الأمثلة، الواجب، الألعاب..."}, {"key": "change", "en": "E2 What should change", "tone": "fix", "icon": "🛠️", "q": "إيه اللي محتاج يتغير أو يتحسن؟", "ph": "قول بصراحة، الباشمهندس عايز يعرف. لو مفيش اكتب «مفيش»."}]};
+const FB = {"endpoint": "https://script.google.com/macros/s/AKfycbwlkc3-gi4B4E7s3xEKEeDWZsyU8OstLs-Rr2UFe1bbHEDYSTV_1KKZ4ljDQ6nc1MUt/exec", "sheet": "Student Feedback", "storeKey": "fb-2026-12", "groups": ["السبت", "الحد", "الاتنين", "التلات", "الأربع", "الجمعة"], "questions": [{"key": "explain", "en": "Explanation", "q": "الشرح في الحصة بيبقى واضح؟", "choices": [["واضح جدًا", 4], ["واضح أغلب الوقت", 3], ["ساعات بتوه", 2], ["مش واضح", 1]]}, {"key": "pace", "en": "Pace", "q": "سرعة الشرح عاملة إزاي؟", "choices": [["بطيئة", null], ["مناسبة", null], ["سريعة شوية", null], ["سريعة جدًا", null]]}, {"key": "terms", "en": "English terms", "q": "الكلمات الإنجليزي في المنهج (المصطلحات)؟", "choices": [["بفهمها كويس", 4], ["بفهم أغلبها", 3], ["بحفظها من غير ما أفهمها", 2], ["صعبة عليا", 1]]}, {"key": "hw", "en": "Homework", "q": "الـ Homework اللي على الموقع؟", "choices": [["مفيد وبحب أحله", 4], ["مفيد بس طويل", 3], ["صعب عليا", 2], ["مش بحله", 1]]}, {"key": "pdf", "en": "PDFs", "q": "الملخصات والـ PDFs اللي بتتبعت على الجروب؟", "choices": [["بذاكر منها على طول", 4], ["بفتحها ساعات", 3], ["نادرًا", 2], ["مش بفتحها", 1]]}, {"key": "ask", "en": "Asking in class", "q": "لما حاجة مش واضحة، بتقدر تسأل في الحصة؟", "choices": [["آه، على طول", 4], ["ساعات", 3], ["بتكسف أسأل", 2], ["لأ، مش بسأل", 1]]}, {"key": "ready", "en": "Exam ready", "q": "لو الامتحان بكرة، هتعمل إيه؟", "choices": [["هحل كويس جدًا", 4], ["هحل كويس", 3], ["هتلخبط في حاجات", 2], ["لازم أذاكر من الأول", 1]]}], "overall": {"key": "overall", "en": "Overall", "q": "تقييمك للحصص بشكل عام؟", "labels": ["وحشة", "مش أوي", "كويسة", "حلوة", "ممتازة"]}, "open": [{"key": "liked", "en": "E1 What they like", "tone": "good", "q": "إيه أكتر حاجة عاجباك في الحصص؟", "ph": "مثلًا: طريقة الشرح، الأمثلة، الواجب، الألعاب..."}, {"key": "change", "en": "E2 What should change", "tone": "fix", "q": "إيه اللي محتاج يتغير أو يتحسن؟", "ph": "قول بصراحة، الباشمهندس عايز يعرف. لو مفيش اكتب «مفيش»."}]};
 const app = document.getElementById("app");
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.6l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5L2.5 9.4l6.6-.8z"/></svg>';
 
@@ -166,7 +166,7 @@ function renderQuestion(q) {
       opts.querySelectorAll(".opt").forEach(b => b.setAttribute("aria-pressed", "false"));
       e.currentTarget.setAttribute("aria-pressed", "true");
       setTimeout(() => go(step + 1), 260);
-    } } }, el("span", { class: "em", "aria-hidden": "true" }, c[0]), el("span", null, c[1])));
+    } } }, el("span", { class: "dot", "aria-hidden": "true" }), el("span", null, c[0])));
   });
   const next = S.a[q.key] !== undefined ? el("button", { class: "btn", type: "button", on: { click: () => go(step + 1) } }, "التالي") : null;
   screen(el("h2", null, q.q), opts, backRow(next));
@@ -196,7 +196,7 @@ function renderOpen() {
     const t = el("textarea", { id: "t-" + o.key, placeholder: o.ph, on: { input: (e) => { S[o.key] = e.target.value; save(); } } });
     t.value = S[o.key] || "";
     return el("div", { class: "box " + o.tone },
-      el("label", { class: "label", for: "t-" + o.key }, el("span", { "aria-hidden": "true" }, o.icon), o.q), t);
+      el("label", { class: "label", for: "t-" + o.key }, o.q), t);
   });
   const name = el("input", { type: "text", id: "nm", placeholder: "ممكن تسيبه فاضي", autocomplete: "off", on: { input: (e) => { S.name = e.target.value; save(); } } });
   name.value = S.name || "";
@@ -213,7 +213,7 @@ function renderOpen() {
 function renderDone() {
   document.getElementById("top").style.display = "none";
   app.replaceChildren(el("section", { class: "screen done" },
-    el("div", { class: "big", "aria-hidden": "true" }, "🙏"),
+    el("div", { class: "big", "aria-hidden": "true", html: '<svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="44" fill="rgba(39,225,193,.14)" stroke="currentColor" stroke-width="4"/><path d="M29 49l13 13 26-28" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>' }),
     el("h1", null, "وصل، شكرًا!"),
     el("p", { class: "lead" }, "رأيك وصل للباشمهندس، وهيفرق في الحصص الجاية."),
     el("p", { class: "foot" }, "Programming and Artificial Intelligence")));
@@ -231,7 +231,7 @@ function buildPayload() {
   const name = S.name.trim();
   const answers = FB.questions.map(q => {
     const c = q.choices[S.a[q.key]];
-    return { q: q.q, en: q.en, a: c ? c[1] : "", score: c ? c[2] : null };
+    return { q: q.q, en: q.en, a: c ? c[0] : "", score: c ? c[1] : null };
   });
   const columns = [["Submitted at", stamp(now)], ["Group", S.group], ["Name", name], ["Overall (1-5)", S.overall]];
   answers.forEach((x, i) => columns.push(["Q" + (i + 1) + " " + x.en, x.a]));
