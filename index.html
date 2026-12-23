@@ -160,16 +160,18 @@ function backRow(extra) {
 }
 
 function renderQuestion(q) {
+  /* tapping a choice only selects it; the student moves on with the Next button */
+  const next = el("button", { class: "btn", type: "button", on: { click: () => go(step + 1) } }, "التالي");
+  if (S.a[q.key] === undefined) next.disabled = true;
   const opts = el("div", { class: "opts" });
   q.choices.forEach((c, i) => {
     opts.append(el("button", { class: "opt", type: "button", "aria-pressed": String(S.a[q.key] === i), on: { click: (e) => {
       S.a[q.key] = i; save();
       opts.querySelectorAll(".opt").forEach(b => b.setAttribute("aria-pressed", "false"));
       e.currentTarget.setAttribute("aria-pressed", "true");
-      setTimeout(() => go(step + 1), 260);
+      next.disabled = false;
     } } }, el("span", { class: "dot", "aria-hidden": "true" }), el("span", null, c[0])));
   });
-  const next = S.a[q.key] !== undefined ? el("button", { class: "btn", type: "button", on: { click: () => go(step + 1) } }, "التالي") : null;
   screen(q.tag ? el("p", { class: "kicker" }, q.tag) : null, el("h2", null, q.q), opts, backRow(next));
 }
 
